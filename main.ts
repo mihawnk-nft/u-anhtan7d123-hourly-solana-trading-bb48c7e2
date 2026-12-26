@@ -134,8 +134,12 @@ function targets(state: BarsState): Map<string, bigint> {
   const map = new Map<string, bigint>();
   const symbols = state.hello.symbols;
   if (riskOn && !cut) {
-    const each = 10_000n / BigInt(symbols.length); // equal weight, like the baseline
-    for (const s of symbols) map.set(s.symbol, each);
+    // Equal weight over the symbols that actually have a bar, like the
+    // baseline; a symbol with no bar yet cannot be bought, so its slice is
+    // spread over the rest instead of sitting idle in cash.
+    const priced = symbols.filter((s) => state.close(s.symbol) !== null);
+    const each = priced.length > 0 ? 10_000n / BigInt(priced.length) : 0n;
+    for (const s of symbols) map.set(s.symbol, priced.includes(s) ? each : 0n);
   } else {
     for (const s of symbols) map.set(s.symbol, BASE_BPS);
   }

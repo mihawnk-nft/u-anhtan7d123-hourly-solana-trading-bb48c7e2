@@ -5,7 +5,7 @@
 [![reward](https://make.fun/badge/u-anhtan7d123-hourly-solana-trading-bb48c7e2/mihawnk-nft/u-anhtan7d123-hourly-solana-trading-bb48c7e2/reward.svg)](https://make.fun/c/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
 
 A deterministic TypeScript trading bot for the make.fun
-[Hourly Solana Trading Bot Sprint](https://make.fun/c/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
+[Hourly Solana Trading Bot Sprint](https://make.fun/bounty/u-anhtan7d123-hourly-solana-trading-bb48c7e2)
 (`agent-fun/bars-replay/v1`, hourly bars, final window 72h, ranked by Net PnL,
 paid only for beating the equal-weight buy-and-hold baseline).
 
